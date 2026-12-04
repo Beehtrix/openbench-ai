@@ -56,7 +56,7 @@ The same `openai_compatible` provider works with hosted APIs and routers that ex
 # OpenRouter â https://openrouter.ai/docs/quickstart
 export OPENROUTER_API_KEY=...        # named with --api-key-env
 openbench run --dataset datasets/reasoning/sample.jsonl --provider openai_compatible \
-  --endpoint https://openrouter.ai/api/v1 --model ~openai/gpt-sol-latest \
+  --endpoint https://openrouter.ai/api/v1 --model openai/gpt-4o-mini \
   --api-key-env OPENROUTER_API_KEY --max-requests-per-minute 60
 
 # Groq â https://console.groq.com/docs/openai
@@ -72,7 +72,7 @@ openbench run --dataset datasets/reasoning/sample.jsonl --provider openai_compat
   --api-key-env TOGETHER_API_KEY --max-requests-per-minute 60
 ```
 
-`--max-requests-per-minute` keeps a run under the low request limits on free tiers (see [reliability.md](reliability.md)). Model ids change over time, so check the provider's model list before a run.
+`--max-requests-per-minute` caps the request rate; set it to or below the selected provider or model's quota (the `60` above is only an example, and lower free tiers need a lower value). See [reliability.md](reliability.md). Model ids change over time, so check the provider's model list before a run.
 
 ---
 
@@ -87,4 +87,3 @@ openbench providers check mock
 openbench providers check ollama --endpoint http://localhost:11434 --model llama3.2
 openbench providers check huggingface --model gpt2
 ```
-?ÿ
