@@ -129,7 +129,8 @@ def build_parser() -> argparse.ArgumentParser:
         epilog=_examples(
             "openbench validate-dataset datasets/reasoning/sample.jsonl",
             "openbench validate-dataset datasets/reasoning --quality-checks --output audit.md",
-        ),
+
+            "openbench validate-dataset datasets/ --quality-checks --output audit.md",        ),
     )
     val_parser.add_argument(
         "dataset_path",
@@ -563,7 +564,9 @@ def build_parser() -> argparse.ArgumentParser:
             "openbench runs verify run_<id>",
             "openbench runs verify run_<id> --quality-checks --audit-output audit.md",
             "openbench runs verify grp_<id> --format json",
-        ),
+
+            "openbench runs verify run_<id> --experiments-dir experiments",
+            "openbench runs verify run_<id> --quality-checks --audit-output audit.json",        ),
     )
     runs_verify_p.add_argument("run_id", type=str)
     runs_verify_p.add_argument("--experiments-dir", type=str, default=None)
@@ -768,7 +771,8 @@ def build_parser() -> argparse.ArgumentParser:
         epilog=_examples(
             "openbench dataset-card datasets/reasoning/sample.jsonl",
             "openbench dataset-card datasets/reasoning/sample.jsonl --format html --output dataset-card.html",
-        ),
+
+            "openbench dataset-card datasets/reasoning/sample.jsonl --output card.md",        ),
     )
     card_parser.add_argument("dataset_path", type=str)
     card_parser.add_argument(
