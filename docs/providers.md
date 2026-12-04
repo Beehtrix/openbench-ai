@@ -48,6 +48,32 @@ Behaviour:
 - **Security.** The key is read from the environment for each request and is never written to configs, caches, run directories, logs or reports. Error messages are scrubbed of credentials. When a run is resumed, the key is read from `OPENAI_API_KEY` unless the profile names another variable.
 - `openbench providers check openai_compatible --endpoint ... --model ...` calls `GET {endpoint}/models` and reports whether the model is listed.
 
+### Hosted APIs and routers
+
+The same `openai_compatible` provider works with hosted APIs and routers that expose an OpenAI-style `/v1/chat/completions` endpoint. Point `--endpoint` at the provider's base URL, name the key variable with `--api-key-env`, and pass a model id from that provider's own catalogue.
+
+```bash
+# OpenRouter â https://openrouter.ai/docs/quickstart
+export OPENROUTER_API_KEY=...        # named with --api-key-env
+openbench run --dataset datasets/reasoning/sample.jsonl --provider openai_compatible \
+  --endpoint https://openrouter.ai/api/v1 --model ~openai/gpt-sol-latest \
+  --api-key-env OPENROUTER_API_KEY --max-requests-per-minute 60
+
+# Groq â https://console.groq.com/docs/openai
+export GROQ_API_KEY=...
+openbench run --dataset datasets/reasoning/sample.jsonl --provider openai_compatible \
+  --endpoint https://api.groq.com/openai/v1 --model openai/gpt-oss-120b \
+  --api-key-env GROQ_API_KEY --max-requests-per-minute 60
+
+# Together AI â https://docs.together.ai/docs/openai-api-compatibility
+export TOGETHER_API_KEY=...
+openbench run --dataset datasets/reasoning/sample.jsonl --provider openai_compatible \
+  --endpoint https://api.together.ai/v1 --model openai/gpt-oss-120b \
+  --api-key-env TOGETHER_API_KEY --max-requests-per-minute 60
+```
+
+`--max-requests-per-minute` keeps a run under the low request limits on free tiers (see [reliability.md](reliability.md)). Model ids change over time, so check the provider's model list before a run.
+
 ---
 
 ## 2. CLI Provider Inspection
@@ -61,3 +87,4 @@ openbench providers check mock
 openbench providers check ollama --endpoint http://localhost:11434 --model llama3.2
 openbench providers check huggingface --model gpt2
 ```
+?ÿ
