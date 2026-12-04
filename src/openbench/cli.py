@@ -118,6 +118,11 @@ def build_parser() -> argparse.ArgumentParser:
     val_parser = subparsers.add_parser(
         "validate-dataset",
         help="Validate a JSONL dataset file or directory of JSONL files.",
+        formatter_class=argparse.RawDescriptionHelpFormatter,
+        epilog=_examples(
+            "openbench validate-dataset datasets/reasoning/sample.jsonl",
+            "openbench validate-dataset datasets/ --quality-checks --output audit.md",
+        ),
     )
     val_parser.add_argument(
         "dataset_path",
@@ -506,6 +511,11 @@ def build_parser() -> argparse.ArgumentParser:
     runs_verify_p = runs_subparsers.add_parser(
         "verify",
         help="Verify cryptographic SHA-256 artifact checksums and provenance of a run.",
+        formatter_class=argparse.RawDescriptionHelpFormatter,
+        epilog=_examples(
+            "openbench runs verify run_<id> --experiments-dir experiments",
+            "openbench runs verify run_<id> --quality-checks --audit-output audit.json",
+        ),
     )
     runs_verify_p.add_argument("run_id", type=str)
     runs_verify_p.add_argument("--experiments-dir", type=str, default=None)
@@ -684,6 +694,11 @@ def build_parser() -> argparse.ArgumentParser:
     card_parser = subparsers.add_parser(
         "dataset-card",
         help="v0.5.0: generate a dataset card (facts computed from the data, author sections left as TODO).",
+        formatter_class=argparse.RawDescriptionHelpFormatter,
+        epilog=_examples(
+            "openbench dataset-card datasets/reasoning/sample.jsonl",
+            "openbench dataset-card datasets/reasoning/sample.jsonl --output card.md",
+        ),
     )
     card_parser.add_argument("dataset_path", type=str)
     card_parser.add_argument(
