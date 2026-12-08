@@ -26,7 +26,8 @@ DATASET_SHA256 = {
     "debugging": "4ecb92d6909559edba530ce32b9bdfbc27b54c1a501f8c741c79fc3e62cd7709",
     "factual_knowledge": "ee6e05e98f6e388c13c9d016a27bab33ead05602298eb55ff0f5810d3bb3cd88",
     "instruction_following": "7cfcf65415739b359f7f35f426e0f4695c0ffeba717fad1077877a27aa7428c8",
-    "mathematics": "75afa827ed18c3b509fb6fd7fbc87dd6643f6e87758a13bd12bf2b0abdcdd542",
+    # Mathematics grew from 20 to 35 records in #82 (reviewed); the other nine files are unchanged.
+    "mathematics": "c7ffc278759858024f7d96710f8c1562af3c29281b56311eb5400e33d2962897",
     "multilingual": "00933c9a534884167c004a44307841dbccff95685392c389b2b0bebded7d380d",
     "reasoning": "9f7352bdca4018106dd38de18baedd8f64c9da85bc4bb91b22dd861f7f194e0c",
     "safety": "39c493fcae9aa9a3fca5d4c4545f8ce004a4d015e168aa5776e63912d69bc0e3",
@@ -72,7 +73,7 @@ def test_dataset_files_match_v031_digests() -> None:
         path = ROOT / "datasets" / category / "sample.jsonl"
         assert hashlib.sha256(path.read_bytes()).hexdigest() == digest, category
         records += sum(1 for line in path.read_text(encoding="utf-8").splitlines() if line.strip())
-    assert records == 200
+    assert records == 215
     assert sorted(p.parent.name for p in (ROOT / "datasets").glob("*/sample.jsonl")) == sorted(
         DATASET_SHA256
     )

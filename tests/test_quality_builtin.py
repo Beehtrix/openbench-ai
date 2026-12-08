@@ -50,7 +50,7 @@ def test_builtin_audit_matches_reviewed_classification():
     assert snapshot(DATASETS) == before  # read-only: SHA-256, size and mtime unchanged
     s = report["summary"]
     assert (s["errors"], s["warnings"], s["info"]) == (0, 6, 8)
-    assert report["subject"]["record_count"] == 200
+    assert report["subject"]["record_count"] == 215
     for (check, severity), ids in EXPECTED.items():
         found = {f["record_ids"][0] for f in report["findings"] if f["check_id"] == check}
         assert found == ids, check
@@ -96,8 +96,8 @@ def test_validate_dataset_without_flag_is_unchanged(capsys):
     assert main(["validate-dataset", str(DATASETS)]) == 0
     out = capsys.readouterr().out
     assert out == (
-        "Dataset valid: 'datasets' (200 records; categories: coding: 20, debugging: 20, "
-        "factual_knowledge: 20, instruction_following: 20, mathematics: 20, multilingual: 20, "
+        "Dataset valid: 'datasets' (215 records; categories: coding: 20, debugging: 20, "
+        "factual_knowledge: 20, instruction_following: 20, mathematics: 35, multilingual: 20, "
         "reasoning: 20, safety: 20, structured_output: 20, summarization: 20)\n"
     )
     assert main(["validate-dataset", str(DATASETS), "--quality-checks"]) == 0
