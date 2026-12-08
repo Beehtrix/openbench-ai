@@ -233,7 +233,8 @@ class _RawRecord:
 
     def canonical(self) -> dict[str, Any]:
         p = self.payload
-        meta = p.get("metadata") if isinstance(p.get("metadata"), dict) else {}
+        raw_meta = p.get("metadata")
+        meta: dict[str, Any] = raw_meta if isinstance(raw_meta, dict) else {}
         category = p.get("category")
         return {
             "id": self.record_id,
@@ -392,7 +393,7 @@ class DatasetAuditor:
 
     def _check_duplicates(self, records: list[_RawRecord]) -> tuple[list[AuditFinding], dict[str, Any]]:
         out: list[AuditFinding] = []
-        normalised = {}
+        normalised: dict[str, str] = {}
         for r in records:
             prompt = r.payload.get("prompt")
             if isinstance(prompt, str) and prompt.strip():
@@ -410,7 +411,7 @@ class DatasetAuditor:
                         exact_pairs.add((ids[i], ids[j]))
         short = sorted(rid for rid, text in normalised.items() if len(text) < SHINGLE_SIZE)
         long_ = sorted(rid for rid, text in normalised.items() if len(text) > MAX_PROMPT_CHARS_FOR_SHINGLES)
-        summary = {"short_prompts_not_compared": len(short), "long_prompts_not_compared": len(long_), "max_near_duplicate_similarity": None, "max_similarity_pair": None}
+        summary: dict[str, Any] = {"short_prompts_not_compared": len(short), "long_prompts_not_compared": len(long_), "max_near_duplicate_similarity": None, "max_similarity_pair": None}
         if len(normalised) > self.max_pairwise:
             out.append(AuditFinding("DQ014", "info", f"Near-duplicate check skipped: {len(normalised)} records exceed the pairwise limit of {self.max_pairwise}.", details={"reason": "record_limit"}, remediation="Audit smaller subsets or raise the limit."))
             summary["near_duplicate_check"] = "skipped"
@@ -440,12 +441,15 @@ class DatasetAuditor:
         """v0.5.0 (#21): cosine similarity of prompt embeddings; adds paraphrases the lexical pass misses."""
         from openbench.metrics.semantic_similarity import cosine_similarity
 
+        provider = self.embedding_provider
+        if provider is None:
+            return [], {}
         prompts = {r.record_id: r.payload.get("prompt") for r in records if r.record_id in normalised}
         ids = sorted(prompts)
-        vectors = {rid: self.embedding_provider.embed(str(prompts[rid])) for rid in ids}
+        vectors = {rid: provider.embed(str(prompts[rid])) for rid in ids}
         findings: list[AuditFinding] = []
         best: tuple[tuple[str, str], float] | None = None
-        method = "semantic" if getattr(self.embedding_provider, "is_semantic_embedding", False) else "embedding (lexical provider)"
+        method = "semantic" if getattr(provider, "is_semantic_embedding", False) else "embedding (lexical provider)"
         for i, a in enumerate(ids):
             for b in ids[i + 1:]:
                 sim = float(cosine_similarity(vectors[a], vectors[b]))
@@ -543,10 +547,11 @@ class DatasetAuditor:
         for r in records:
             by_file.setdefault(r.file, []).append(r)
         for file, recs in sorted(by_file.items()):
-            versions = {}
-            unversioned = []
+            versions: dict[str, list[str]] = {}
+            unversioned: list[str] = []
             for r in recs:
-                meta = r.payload.get("metadata") if isinstance(r.payload.get("metadata"), dict) else {}
+                raw_meta = r.payload.get("metadata")
+                meta: dict[str, Any] = raw_meta if isinstance(raw_meta, dict) else {}
                 v = meta.get("version")
                 if v is None:
                     unversioned.append(r.record_id)
@@ -558,7 +563,8 @@ class DatasetAuditor:
             if versions and unversioned:
                 out.append(AuditFinding("DQ009b", "info", f"{name} mixes {len(unversioned)} record(s) without metadata.version and {sum(len(v) for v in versions.values())} with one.", record_ids=tuple(sorted(unversioned)), details={"file": file, "unversioned_count": len(unversioned)}, remediation="Informational; unversioned records are treated as version 0.1.0 by the loader."))
         for r in records:
-            meta = r.payload.get("metadata") if isinstance(r.payload.get("metadata"), dict) else {}
+            raw_meta = r.payload.get("metadata")
+            meta = raw_meta if isinstance(raw_meta, dict) else {}
             diff = meta.get("difficulty")
             if diff is not None and diff not in ALLOWED_DIFFICULTIES:
                 out.append(AuditFinding("DQ009c", "warning", f"Record '{r.record_id}' has difficulty {diff!r}, not easy/medium/hard.", record_ids=(r.record_id,), remediation="Use easy, medium or hard."))
@@ -580,7 +586,7 @@ class DatasetAuditor:
     def _apply_notes(self, records: list[_RawRecord], findings: list[AuditFinding]) -> list[AuditFinding]:
         if not self.use_review_notes or not self.review_notes:
             return findings
-        hashes = {}
+        hashes: dict[str, str] = {}
         for r in records:
             hashes.setdefault(r.record_id, canonical_record_sha256(r.canonical()))
         out = []
@@ -671,7 +677,7 @@ class ExperimentAuditor:
         if responses_path.exists():
             try:
                 payload = json.loads(responses_path.read_text(encoding="utf-8"))
-                ids = [r.get("id") for r in payload.get("responses", []) if isinstance(r, dict)]
+                ids = [str(r["id"]) for r in payload.get("responses", []) if isinstance(r, dict) and r.get("id") is not None]
                 dups = sorted(i for i, c in Counter(ids).items() if c > 1)
                 if dups:
                     findings.append(AuditFinding("EQ006", "error", f"{len(dups)} record ID(s) appear more than once in responses.json.", record_ids=tuple(dups), run_ids=rid))
