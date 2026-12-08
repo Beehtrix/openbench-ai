@@ -46,6 +46,82 @@ Both `--prompt-cost-per-1k` and `--completion-cost-per-1k` must be provided toge
 
 ---
 
-## 4. Viewing Tokens and Cost for a Stored Run
+## 4. Before and After a Run
+
+Prices are the only input OpenBench AI cannot work out for you, so the order is: give the prices, check the ceiling, run, then read what the run used. The walkthrough below uses the bundled `mock` provider, so it needs no API key and makes no network calls.
+
+### 1. Give the prices and ask for the ceiling
+
+Add `--dry-run` to the command that would run the benchmark ([section 3](#3-optional-user-supplied-cost-estimation-pricingconfig) shows the profile form):
+
+```bash
+openbench run --dataset datasets/reasoning/sample.jsonl --provider mock --model m \
+  --prompt-cost-per-1k 0.5 --completion-cost-per-1k 1.5 --currency USD --dry-run
+```
+
+```text
+Dry run summary:
+Provider: mock
+Model: m
+Dataset: datasets/reasoning/sample.jsonl
+Items: 20
+Repetitions: 1
+Total requests: 20
+Estimated cost ceiling: 8.0095 USD (prompt tokens estimated locally; completions counted at max_tokens)
+No model requests were made. Cached answers are not looked up, so the real number can be lower.
+```
+
+The figure is a **ceiling**, not a forecast. Prompt tokens are estimated locally from the dataset text, and every completion is counted at `max_tokens` — the most the provider is allowed to return, not what it usually returns. A model that answers in twenty tokens costs a small fraction of this.
+
+### 2. Run it
+
+Drop `--dry-run` and keep the rest of the command identical, so the run is priced the same way:
+
+```bash
+openbench run --dataset datasets/reasoning/sample.jsonl --provider mock --model m \
+  --prompt-cost-per-1k 0.5 --completion-cost-per-1k 1.5 --currency USD
+```
+
+```text
+Run 'run_82741eeb833f' [completed]: 20/20 completed (provider=mock, model=m, scores={'exact_match': 1.0, 'accuracy': 1.0, 'keyword_coverage': 0.95}) -> .../experiments/run_82741eeb833f
+```
+
+### 3. Read the cost after the run
+
+`openbench runs show RUN_ID` prints the token totals and the estimate the run recorded ([section 5](#5-viewing-tokens-and-cost-for-a-stored-run)):
+
+```bash
+openbench runs show run_82741eeb833f
+```
+
+```text
+Experiment Run: run_82741eeb833f (completed)
+  Origin        : provider_executed
+  Provider      : mock (is_mock=True)
+  Model         : m (v1.0)
+  Dataset       : reasoning/sample (checksum=c448ee83...)
+  Items         : 20 / 20 completed (0 failed)
+  Tokens        : 526 total, 506 prompt, 20 completion (source: provider_reported)
+  Est. cost     : 0.283 USD
+  Scores        : {'exact_match': 1.0, 'accuracy': 1.0, 'keyword_coverage': 0.95}
+  Integrity     : VALID
+  Run Directory : .../experiments/run_82741eeb833f
+```
+
+The dashboard's run page shows the same `Tokens` and `Estimated cost` for the selected run; see [HTML reports and the local dashboard](dashboard.md).
+
+### The estimate counts cache hits, and the provider does not
+
+Run the same command a second time and the numbers are identical — `526` tokens, `0.283 USD` — even though all twenty responses came from `.openbench_cache` and the provider was never called. `performance.json` says so directly:
+
+```json
+"cached_requests": 20
+```
+
+A cached response keeps the token counts it was generated with, and those counts are included. The after-run figure therefore answers "how big was this run", not "what will the provider charge me". Pass `--no-cache` when a run should measure the provider rather than the cache.
+
+---
+
+## 5. Viewing Tokens and Cost for a Stored Run
 
 `openbench runs show RUN_ID` prints `Tokens` and `Est. cost` lines from `performance.json`, showing `unavailable` when a run has no usable performance data and `not estimated (no prices given)` when no pricing was supplied.
