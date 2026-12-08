@@ -442,6 +442,7 @@ class DatasetAuditor:
         from openbench.metrics.semantic_similarity import cosine_similarity
 
         provider = self.embedding_provider
+        assert provider is not None  # this method is only called when a provider is set
         prompts = {r.record_id: r.payload.get("prompt") for r in records if r.record_id in normalised}
         ids = sorted(prompts)
         vectors = {rid: provider.embed(str(prompts[rid])) for rid in ids}
