@@ -442,8 +442,6 @@ class DatasetAuditor:
         from openbench.metrics.semantic_similarity import cosine_similarity
 
         provider = self.embedding_provider
-        if provider is None:
-            return [], {}
         prompts = {r.record_id: r.payload.get("prompt") for r in records if r.record_id in normalised}
         ids = sorted(prompts)
         vectors = {rid: provider.embed(str(prompts[rid])) for rid in ids}
@@ -677,7 +675,7 @@ class ExperimentAuditor:
         if responses_path.exists():
             try:
                 payload = json.loads(responses_path.read_text(encoding="utf-8"))
-                ids = [str(r["id"]) for r in payload.get("responses", []) if isinstance(r, dict) and r.get("id") is not None]
+                ids: list[Any] = [r.get("id") for r in payload.get("responses", []) if isinstance(r, dict)]
                 dups = sorted(i for i, c in Counter(ids).items() if c > 1)
                 if dups:
                     findings.append(AuditFinding("EQ006", "error", f"{len(dups)} record ID(s) appear more than once in responses.json.", record_ids=tuple(dups), run_ids=rid))
