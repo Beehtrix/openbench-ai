@@ -1,6 +1,6 @@
 # Dataset Catalog & Management
 
-OpenBench AI `v0.2.0` provides **215 original evaluation examples** across **10 benchmark categories** (20 examples per category, 35 in mathematics), managed through `openbench.catalog.DatasetCatalog`.
+The built-in catalog (record schema `v0.2.0`) provides **215 original evaluation examples** across **10 benchmark categories** (20 examples per category, 35 in mathematics), managed through `openbench.catalog.DatasetCatalog`.
 
 ---
 

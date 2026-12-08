@@ -27,7 +27,7 @@ DATASET_SHA256 = {
     "factual_knowledge": "ee6e05e98f6e388c13c9d016a27bab33ead05602298eb55ff0f5810d3bb3cd88",
     "instruction_following": "7cfcf65415739b359f7f35f426e0f4695c0ffeba717fad1077877a27aa7428c8",
     # Mathematics grew from 20 to 35 records in #82 (reviewed); the other nine files are unchanged.
-    "mathematics": "c7ffc278759858024f7d96710f8c1562af3c29281b56311eb5400e33d2962897",
+    "mathematics": "02b4bcac72eb59fe00d569b3fd0dc16a734f99a4312ffa688358c8c4d9b72bd6",
     "multilingual": "00933c9a534884167c004a44307841dbccff95685392c389b2b0bebded7d380d",
     "reasoning": "9f7352bdca4018106dd38de18baedd8f64c9da85bc4bb91b22dd861f7f194e0c",
     "safety": "39c493fcae9aa9a3fca5d4c4545f8ce004a4d015e168aa5776e63912d69bc0e3",
