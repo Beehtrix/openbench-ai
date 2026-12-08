@@ -3,7 +3,9 @@
 * The 70 public names and the 19 CLI commands (flags, defaults, choices) of v0.3.1 are all
   preserved (inventory generated from commit 8d3295a, tests/data/v031_public_surface.json);
   v0.4.0 only adds names, commands and flags.
-* The 10 dataset files (200 records) match their v0.3.1 SHA-256 digests.
+* The 10 v0.3.1 dataset files (200 records) match their SHA-256 digests. The
+  mathematics expansion ships as a new file, `datasets/mathematics/hard.jsonl`
+  (15 records, #82), asserted separately, so pre-0.4.0 runs stay comparable.
 * Statistical analysis never modifies a v0.3.1 run directory.
 """
 
@@ -26,13 +28,21 @@ DATASET_SHA256 = {
     "debugging": "4ecb92d6909559edba530ce32b9bdfbc27b54c1a501f8c741c79fc3e62cd7709",
     "factual_knowledge": "ee6e05e98f6e388c13c9d016a27bab33ead05602298eb55ff0f5810d3bb3cd88",
     "instruction_following": "7cfcf65415739b359f7f35f426e0f4695c0ffeba717fad1077877a27aa7428c8",
-    # Mathematics grew from 20 to 35 records in #82 (reviewed); the other nine files are unchanged.
-    "mathematics": "befad0900f96b49027a227ab1a6aafc62e3fcd216196d11c6d61008de2c977a7",
+    # The v0.3.1 mathematics snapshot stays frozen. #82 adds its 15 new items in
+    # datasets/mathematics/hard.jsonl (NEW_DATASET_SHA256 below), so a pre-0.4.0
+    # run recorded against sample.jsonl still compares like for like.
+    "mathematics": "75afa827ed18c3b509fb6fd7fbc87dd6643f6e87758a13bd12bf2b0abdcdd542",
     "multilingual": "00933c9a534884167c004a44307841dbccff95685392c389b2b0bebded7d380d",
     "reasoning": "9f7352bdca4018106dd38de18baedd8f64c9da85bc4bb91b22dd861f7f194e0c",
     "safety": "39c493fcae9aa9a3fca5d4c4545f8ce004a4d015e168aa5776e63912d69bc0e3",
     "structured_output": "e562d3c9ad65b2c686ba2c3b66aee2b7108d0276bab138137b450479c94fa411",
     "summarization": "91fb76f03a47affdbbf7694ccb30508f667ea246cf568374d6f961a39ea981ea",
+}
+
+# Files added after v0.3.1. These are new snapshots, not replacements: the ten v0.3.1 files above
+# keep their digests, so runs recorded against them remain comparable.
+NEW_DATASET_SHA256 = {
+    "mathematics/hard.jsonl": "1a21dbf0eb9593503a66e7156ae65d090bff9281394ffa30ce0a48cc9dc03686",
 }
 
 
@@ -73,10 +83,17 @@ def test_dataset_files_match_v031_digests() -> None:
         path = ROOT / "datasets" / category / "sample.jsonl"
         assert hashlib.sha256(path.read_bytes()).hexdigest() == digest, category
         records += sum(1 for line in path.read_text(encoding="utf-8").splitlines() if line.strip())
-    assert records == 215
+    assert records == 200
     assert sorted(p.parent.name for p in (ROOT / "datasets").glob("*/sample.jsonl")) == sorted(
         DATASET_SHA256
     )
+    added = 0
+    for relative, digest in NEW_DATASET_SHA256.items():
+        path = ROOT / "datasets" / relative
+        assert hashlib.sha256(path.read_bytes()).hexdigest() == digest, relative
+        added += sum(1 for line in path.read_text(encoding="utf-8").splitlines() if line.strip())
+    assert added == 15
+    assert records + added == 215
 
 
 def _snapshot(directory: Path) -> dict[str, tuple[str, int, int]]:

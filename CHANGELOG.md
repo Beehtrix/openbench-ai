@@ -9,7 +9,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 On the `main` branch, not yet on PyPI. Help texts mark these options with `v0.6.0:`. No breaking changes to commands, public Python names, run directories, the built-in datasets or scores.
 
 ### Added
-- **Mathematics dataset:** 15 new medium and hard items (probability, combinatorics, ratios, multi-step word problems and algebra) in `datasets/mathematics/sample.jsonl` (#82).
+- **Mathematics dataset:** 15 new medium and hard items (probability, combinatorics, ratios, multi-step word problems and algebra) in the new `datasets/mathematics/hard.jsonl` (#82). The v0.3.1 `sample.jsonl` snapshot is unchanged, so a pre-0.4.0 mathematics run still compares like for like.
 - **`openbench doctor`** checks the Python version, the optional extras and the API key variable offline, prints a fix for each problem, and has `--format json` (#208, #210, #214; #216, #218).
 - **`openbench run`:** `--dry-run` shows the number of requests without calling a model or writing files, with an estimated cost ceiling when prices are given (#217, #223, #225; #245, #247); `--prompt-cost-per-1k`, `--completion-cost-per-1k` and `--currency` set token prices on the command line (#212, #239); `--temperature` and `--max-tokens` (#206, #209); `--system-prompt` for `openai_compatible` (#211, #222).
 - **Cost in stored runs:** `runs show` and the dashboard run page show token usage and estimated cost (#220, #228; #249, #250).

@@ -12,12 +12,12 @@ from openbench.exceptions import EmptyDatasetError
 
 
 def test_catalog_discovers_all_ten_builtin_categories() -> None:
-    """DatasetCatalog discovers all 10 built-in dataset categories totaling 215 examples."""
+    """DatasetCatalog discovers eleven dataset files across the ten built-in categories (215 examples)."""
     repo_root = Path(__file__).resolve().parent.parent
     catalog = DatasetCatalog(repo_root / "datasets")
     entries = catalog.list_datasets()
 
-    assert len(entries) == 10
+    assert len(entries) == 11
     total_records = sum(e.total_records for e in entries)
     assert total_records == 215
 
@@ -43,8 +43,9 @@ def test_catalog_filtering_by_category_and_difficulty() -> None:
     catalog = DatasetCatalog(repo_root / "datasets")
 
     math_entries = catalog.list_datasets(category="mathematics")
-    assert len(math_entries) == 1
-    assert math_entries[0].total_records == 35
+    assert len(math_entries) == 2
+    assert {e.total_records for e in math_entries} == {20, 15}
+    assert sum(e.total_records for e in math_entries) == 35
 
     multilingual_ds = DatasetLoader.load(
         repo_root / "datasets" / "multilingual" / "sample.jsonl",
@@ -68,7 +69,7 @@ def test_catalog_inspect_and_compute_stats() -> None:
     assert len(inspection["checksum"]) == 64
 
     stats = DatasetCatalog.compute_stats(repo_root / "datasets")
-    assert stats["files_count"] == 10
+    assert stats["files_count"] == 11
     assert stats["total_records"] == 215
     assert stats["records_with_structured_validation"] == 20
     assert stats["records_with_rationale"] >= 8

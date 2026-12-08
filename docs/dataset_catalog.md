@@ -1,6 +1,6 @@
 # Dataset Catalog & Management
 
-The built-in catalog (record schema `v0.2.0`) provides **215 original evaluation examples** across **10 benchmark categories** (20 examples per category, 35 in mathematics), managed through `openbench.catalog.DatasetCatalog`.
+The built-in catalog (record schema `v0.2.0`) provides **215 original evaluation examples** across **10 benchmark categories** (20 examples per category; 35 in mathematics, split between `sample.jsonl` and `hard.jsonl`), managed through `openbench.catalog.DatasetCatalog`.
 
 ---
 
@@ -9,7 +9,7 @@ The built-in catalog (record schema `v0.2.0`) provides **215 original evaluation
 | Category | File Path | Items | Primary Focus & Evaluation Guidance |
 | :--- | :--- | ---: | :--- |
 | **Reasoning** | `datasets/reasoning/sample.jsonl` | 20 | Syllogisms, scheduling constraints, arithmetic word problems, set theory, and rate problems. |
-| **Mathematics** | `datasets/mathematics/sample.jsonl` | 35 | Algebra, calculus (derivatives/integrals), linear algebra, modular arithmetic, geometry, probability, combinatorics, ratios, and multi-step word problems. |
+| **Mathematics** | `datasets/mathematics/sample.jsonl`, `datasets/mathematics/hard.jsonl` | 35 | Algebra, calculus (derivatives/integrals), linear algebra, modular arithmetic, geometry, probability, combinatorics, ratios, and multi-step word problems. |
 | **Coding** | `datasets/coding/sample.jsonl` | 20 | Python standard library, data structures, time complexity, SQL clauses, Git, and HTTP semantics. |
 | **Debugging** | `datasets/debugging/sample.jsonl` | 20 | Root-cause identification for mutable default args, IEEE 754 floats, late binding, SQL NULLs, and C buffers. |
 | **Instruction Following** | `datasets/instruction_following/sample.jsonl` | 20 | Strict formatting constraints, casing transformations, custom delimiters, and sorting. |
