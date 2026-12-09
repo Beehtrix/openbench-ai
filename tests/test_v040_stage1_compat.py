@@ -42,7 +42,7 @@ DATASET_SHA256 = {
 # Files added after v0.3.1. These are new snapshots, not replacements: the ten v0.3.1 files above
 # keep their digests, so runs recorded against them remain comparable.
 NEW_DATASET_SHA256 = {
-    "mathematics/hard.jsonl": "1a21dbf0eb9593503a66e7156ae65d090bff9281394ffa30ce0a48cc9dc03686",
+    "mathematics/hard.jsonl": "7a826894abe629d6f7002ec9995d1e4f44f8dc2d56b8b8c634b78932f9aec003",
 }
 
 

@@ -19,7 +19,7 @@ The built-in catalog (record schema `v0.2.0`) provides **215 original evaluation
 | **Summarization** | `datasets/summarization/sample.jsonl` | 20 | Single-sentence technical, scientific, and incident report summarization tasks. |
 | **Structured Output** | `datasets/structured_output/sample.jsonl` | 20 | JSON generation tasks with explicit `required_keys`, `field_types`, and `expected_schema` validation metadata. |
 
-A separate teaching file, `examples/clustered_sample.jsonl`, holds 32 reasoning questions in 8 passages of 4 related questions each, every record tagged with `metadata.cluster_id`. It is used by the [clustered questions cookbook](cookbook_clustered.md) to show `analyze --cluster-by`. It is not part of the built-in catalog: the 215 records above are unchanged.
+A separate teaching file, `examples/clustered_sample.jsonl`, holds 32 reasoning questions in 8 passages of 4 related questions each, every record tagged with `metadata.cluster_id`. It is used by the [clustered questions cookbook](cookbook_clustered.md) to show `analyze --cluster-by`. It is not part of the built-in catalog.
 
 ---
 

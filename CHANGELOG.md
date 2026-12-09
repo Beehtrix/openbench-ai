@@ -6,7 +6,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ## [Unreleased]
 
-On the `main` branch, not yet on PyPI. Help texts mark these options with `v0.6.0:`. No breaking changes to commands, public Python names, run directories, the built-in datasets or scores.
+On the `main` branch, not yet on PyPI. Help texts mark these options with `v0.6.0:`. No breaking changes to commands, public Python names, run directories or scores. The ten v0.3.1 dataset files are unchanged; mathematics gains `hard.jsonl`, so a run over the whole `datasets/mathematics` folder now has 35 items.
 
 ### Added
 - **Mathematics dataset:** 15 new medium and hard items (probability, combinatorics, ratios, multi-step word problems and algebra) in the new `datasets/mathematics/hard.jsonl` (#82). The v0.3.1 `sample.jsonl` snapshot is unchanged, so a pre-0.4.0 mathematics run still compares like for like.
