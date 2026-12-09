@@ -23,6 +23,7 @@ import sys
 from collections.abc import Sequence
 from dataclasses import dataclass, replace
 from functools import lru_cache
+from typing import Any
 
 from openbench.stats._validation import finite_floats, require_int
 from openbench.stats.results import (
@@ -671,7 +672,7 @@ def tost_paired_binary_exact(
         warnings.append(
             StatWarning("few_discordant_pairs", f"Only {b + c} discordant pairs (b + c < 10).")
         )
-    base = {
+    base: dict[str, Any] = {
         "procedure": BINARY_PROCEDURE,
         "margin": margin,
         "alpha": alpha,
@@ -814,7 +815,7 @@ def tost_bootstrap_t(
                 "exactly sized relative to the ideal bootstrap test.",
             )
         )
-    base = {
+    base: dict[str, Any] = {
         "procedure": CONTINUOUS_PROCEDURE,
         "margin": margin,
         "alpha": alpha,
@@ -922,7 +923,8 @@ def equivalence_family_holm(
     members = [
         i for i, r in enumerate(results) if r.p_tost is not None and not r.descriptive_only
     ]
-    adjusted = adjust_p_values([results[i].p_tost for i in members], "holm").adjusted
+    p_values = [results[i].p_tost for i in members]
+    adjusted = adjust_p_values([p for p in p_values if p is not None], "holm").adjusted
     adj_by_index = dict(zip(members, adjusted, strict=True))
     size = len(members)
     out: list[EquivalenceResult] = []

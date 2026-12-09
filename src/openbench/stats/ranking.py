@@ -159,14 +159,14 @@ def rank_models(
         bit_len = n.bit_length()
         fsum = math.fsum
         for _ in range(boot):
-            idx = []
-            append = idx.append
+            draw: list[int] = []
+            append = draw.append
             for _ in range(n):
                 r = getrandbits(bit_len)
                 while r >= n:
                     r = getrandbits(bit_len)
                 append(r)
-            bmeans = [fsum([col[t] for t in idx]) / n for col in columns]
+            bmeans = [fsum([col[t] for t in draw]) / n for col in columns]
             best = max(bmeans)
             winners = [j for j in range(k) if abs(bmeans[j] - best) <= 1e-12]
             share = 1.0 / len(winners)

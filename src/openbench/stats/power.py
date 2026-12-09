@@ -175,26 +175,26 @@ def _search_n(power_at, target: float, max_n: int) -> int | None:
     raw = power_at
     memo: dict[int, float] = {}
 
-    def power_at(m: int) -> float:  # noqa: F811 - memoised wrapper
+    def cached(m: int) -> float:
         if m not in memo:
             memo[m] = raw(m)
         return memo[m]
 
-    if power_at(max_n) < target:
+    if cached(max_n) < target:
         return None
     lo, hi = 1, max_n
     while lo < hi:
         mid = (lo + hi) // 2
-        if power_at(mid) >= target:
+        if cached(mid) >= target:
             hi = mid
         else:
             lo = mid + 1
     n = lo
     # Discrete tests: walk back to the first n that holds the target over a short window.
-    while n > 1 and power_at(n - 1) >= target:
+    while n > 1 and cached(n - 1) >= target:
         n -= 1
     window = min(25, max(5, n // 50))
-    while any(power_at(m) < target for m in range(n + 1, min(n + window, max_n) + 1)):
+    while any(cached(m) < target for m in range(n + 1, min(n + window, max_n) + 1)):
         n += 1
     return n
 

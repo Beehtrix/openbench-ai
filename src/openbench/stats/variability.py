@@ -173,19 +173,26 @@ def _latency_tokens(observations: dict[str, ItemObservation], repetitions: int) 
     lat_means = []
     tok_means = []
     for r in range(repetitions):
-        lats = [o.latencies[r] for o in observations.values() if o.latencies and o.latencies[r] is not None]
-        toks = [o.total_tokens[r] for o in observations.values() if o.total_tokens and o.total_tokens[r] is not None]
+        lats: list[float] = []
+        toks: list[float] = []
+        for o in observations.values():
+            lat = o.latencies[r] if o.latencies else None
+            if lat is not None:
+                lats.append(lat)
+            tok = o.total_tokens[r] if o.total_tokens else None
+            if tok is not None:
+                toks.append(float(tok))
         lat_means.append(math.fsum(lats) / len(lats) if lats else None)
         tok_means.append(math.fsum(toks) / len(toks) if toks else None)
-    within_lat = []
-    within_tok = []
+    within_lat: list[float] = []
+    within_tok: list[float] = []
     for o in observations.values():
-        lats = [v for v in o.latencies if v is not None]
-        toks = [float(v) for v in o.total_tokens if v is not None]
-        if len(lats) >= 2:
-            within_lat.append(exact_stdev(lats))
-        if len(toks) >= 2:
-            within_tok.append(exact_stdev(toks))
+        within_lats = [v for v in o.latencies if v is not None]
+        within_toks = [float(v) for v in o.total_tokens if v is not None]
+        if len(within_lats) >= 2:
+            within_lat.append(exact_stdev(within_lats))
+        if len(within_toks) >= 2:
+            within_tok.append(exact_stdev(within_toks))
     return {
         "latency_ms": {
             "per_repetition_mean": lat_means,

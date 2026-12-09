@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import math
 from collections.abc import Sequence
+from typing import Any
 
 from openbench.performance import compute_percentile
 from openbench.stats._numeric import stdev as exact_stdev
@@ -90,7 +91,7 @@ def bootstrap_mean_ci(
                 f"{MIN_RECOMMENDED_RESAMPLES} are recommended.",
             )
         )
-    common = {
+    common: dict[str, Any] = {
         "confidence_level": confidence_level,
         "method": METHOD if blocks is None else "cluster_percentile_bootstrap",
         "resamples": resamples,
@@ -138,7 +139,7 @@ def bootstrap_mean_ci(
         bit_len = n.bit_length()
         fsum = math.fsum
         for _ in range(resamples):
-            sample = []
+            sample: list[float] = []
             append = sample.append
             for _ in range(n):
                 r = getrandbits(bit_len)

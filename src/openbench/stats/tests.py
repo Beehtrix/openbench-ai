@@ -241,7 +241,7 @@ def sign_flip_test(
     require_int("analysis_seed", analysis_seed)
     item_count = len(data)
     details: dict[str, object] = {}
-    base = {
+    base: dict[str, Any] = {
         "test": "sign_flip",
         "sample_count": item_count,
         "statistic_name": "studentized_mean_difference",
