@@ -99,6 +99,9 @@ one model was correct. The report states how the rate was obtained. The largest 
 accuracy difference equals the disagreement rate. If even that difference cannot reach the
 target power at the given item count, the command reports an error.
 
+Do not give `--discordance` together with `--pilot-runs`. The command refuses the pair
+(exit 2) instead of silently replacing the rate you typed with the pilot estimate.
+
 [Power](glossary.md#power-and-minimum-detectable-difference) for binary metrics is computed exactly for the [McNemar test](glossary.md#mcnemar-test) that `analyze` uses (normal
 approximation above 3,000 items). See [statistical_methodology.md](statistical_methodology.md), section 19.
 

@@ -493,6 +493,22 @@ def test_cli_reverse_plan_from_paired_pilots(tmp_path, capsys):
     assert pilot["minimum_detectable_difference"] == given["minimum_detectable_difference"]
 
 
+def test_cli_plan_refuses_discordance_with_pilot_runs(tmp_path, capsys):
+    ds = write_dataset(tmp_path / "ds.jsonl", 11)
+    exp = tmp_path / "exp"
+    evaluate(ds, correct_answers(11, wrong=(1,)), "a", exp / "run_a" / "evaluation.json")
+    evaluate(ds, correct_answers(11, wrong=(2,), missing=(11,)), "b",
+             exp / "run_b" / "evaluation.json", shuffle=True)
+    assert main([
+        "plan", "--items", "300", "--format", "json",
+        "--pilot-runs", "run_a", "run_b", "--experiments-dir", str(exp),
+        "--discordance", "0.2",
+    ]) == 2
+    captured = capsys.readouterr()
+    assert not captured.out
+    assert "give --discordance or --pilot-runs, not both" in captured.err
+
+
 def test_cli_plan_from_pilot_runs(tmp_path, capsys):
     exp = tmp_path / "exp"
     ds = write_dataset(tmp_path / "ds.jsonl", 20)

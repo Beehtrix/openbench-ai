@@ -254,7 +254,7 @@ v0.5.0: how many questions are needed to detect a difference (or what n can dete
 | `--difference` |  |  |  | Smallest difference worth detecting (metric units). |
 | `--items` |  |  |  | Reverse mode: report the smallest detectable difference at this n. |
 | `--baseline-accuracy` |  |  |  |  |
-| `--discordance` |  |  |  | Share of items where the two models disagree. |
+| `--discordance` |  |  |  | Share of items where the two models disagree. Cannot be combined with --pilot-runs. |
 | `--continuous` |  |  |  | Plan for a continuous metric (sign-flip test). |
 | `--sd-difference` |  |  |  | SD of per-item differences (continuous). |
 | `--pilot-runs` |  |  |  | Estimate inputs from two stored runs. |

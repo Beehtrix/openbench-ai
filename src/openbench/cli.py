@@ -661,7 +661,7 @@ def build_parser() -> argparse.ArgumentParser:
     plan_parser.add_argument("--difference", type=float, default=None, help="Smallest difference worth detecting (metric units).")
     plan_parser.add_argument("--items", type=int, default=None, help="Reverse mode: report the smallest detectable difference at this n.")
     plan_parser.add_argument("--baseline-accuracy", type=float, default=None)
-    plan_parser.add_argument("--discordance", type=float, default=None, help="Share of items where the two models disagree.")
+    plan_parser.add_argument("--discordance", type=float, default=None, help="Share of items where the two models disagree. Cannot be combined with --pilot-runs.")
     plan_parser.add_argument("--continuous", action="store_true", help="Plan for a continuous metric (sign-flip test).")
     plan_parser.add_argument("--sd-difference", type=float, default=None, help="SD of per-item differences (continuous).")
     plan_parser.add_argument("--pilot-runs", nargs=2, default=None, metavar=("RUN_A", "RUN_B"), help="Estimate inputs from two stored runs.")
@@ -2896,6 +2896,14 @@ def _handle_plan(args: argparse.Namespace) -> int:
     """`openbench plan` (v0.5.0): sample-size and power planning; no provider calls."""
     from openbench.reporting_v050 import render_plan
     from openbench.stats import power as pw
+
+    if args.pilot_runs and args.discordance is not None:
+        print(
+            "Error: give --discordance or --pilot-runs, not both; "
+            "the pilot estimate would replace the rate you typed.",
+            file=sys.stderr,
+        )
+        return 2
 
     pilot: dict[str, Any] = {}
     if args.pilot_runs:
