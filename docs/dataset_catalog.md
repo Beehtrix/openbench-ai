@@ -1,6 +1,6 @@
 # Dataset Catalog & Management
 
-OpenBench AI `v0.2.0` provides **200 original evaluation examples** across **10 benchmark categories** (20 examples per category), managed through `openbench.catalog.DatasetCatalog`.
+The built-in catalog (record schema `v0.2.0`) provides **215 original evaluation examples** across **10 benchmark categories** (20 examples per category; 35 in mathematics, split between `sample.jsonl` and `hard.jsonl`), managed through `openbench.catalog.DatasetCatalog`.
 
 ---
 
@@ -9,7 +9,7 @@ OpenBench AI `v0.2.0` provides **200 original evaluation examples** across **10 
 | Category | File Path | Items | Primary Focus & Evaluation Guidance |
 | :--- | :--- | ---: | :--- |
 | **Reasoning** | `datasets/reasoning/sample.jsonl` | 20 | Syllogisms, scheduling constraints, arithmetic word problems, set theory, and rate problems. |
-| **Mathematics** | `datasets/mathematics/sample.jsonl` | 20 | Algebra, calculus (derivatives/integrals), linear algebra, modular arithmetic, and geometry. |
+| **Mathematics** | `datasets/mathematics/sample.jsonl`, `datasets/mathematics/hard.jsonl` | 35 | Algebra, calculus (derivatives/integrals), linear algebra, modular arithmetic, geometry, probability, combinatorics, ratios, and multi-step word problems. |
 | **Coding** | `datasets/coding/sample.jsonl` | 20 | Python standard library, data structures, time complexity, SQL clauses, Git, and HTTP semantics. |
 | **Debugging** | `datasets/debugging/sample.jsonl` | 20 | Root-cause identification for mutable default args, IEEE 754 floats, late binding, SQL NULLs, and C buffers. |
 | **Instruction Following** | `datasets/instruction_following/sample.jsonl` | 20 | Strict formatting constraints, casing transformations, custom delimiters, and sorting. |
@@ -19,7 +19,7 @@ OpenBench AI `v0.2.0` provides **200 original evaluation examples** across **10 
 | **Summarization** | `datasets/summarization/sample.jsonl` | 20 | Single-sentence technical, scientific, and incident report summarization tasks. |
 | **Structured Output** | `datasets/structured_output/sample.jsonl` | 20 | JSON generation tasks with explicit `required_keys`, `field_types`, and `expected_schema` validation metadata. |
 
-A separate teaching file, `examples/clustered_sample.jsonl`, holds 32 reasoning questions in 8 passages of 4 related questions each, every record tagged with `metadata.cluster_id`. It is used by the [clustered questions cookbook](cookbook_clustered.md) to show `analyze --cluster-by`. It is not part of the built-in catalog: the 200 records above are unchanged.
+A separate teaching file, `examples/clustered_sample.jsonl`, holds 32 reasoning questions in 8 passages of 4 related questions each, every record tagged with `metadata.cluster_id`. It is used by the [clustered questions cookbook](cookbook_clustered.md) to show `analyze --cluster-by`. It is not part of the built-in catalog.
 
 ---
 

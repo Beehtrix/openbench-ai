@@ -750,7 +750,7 @@ class PairedComparisonEngine:
         kind = metric_score_kind(metric)
         obs_a = collect_item_scores(base.evaluations, metric) if metric in base.evaluations[0].aggregate_results else {}
         obs_b = collect_item_scores(chal.evaluations, metric) if metric in chal.evaluations[0].aggregate_results else {}
-        rows = []
+        rows: list[dict[str, Any]] = []
         breakdown = {"missing_in": {base.arm_id: 0, chal.arm_id: 0}, "invalid_in": {base.arm_id: 0, chal.arm_id: 0}, "metric_unavailable_in": {base.arm_id: 0, chal.arm_id: 0}}
         excluded_ids = []
         for rid in universe:
@@ -764,7 +764,8 @@ class PairedComparisonEngine:
                         breakdown[f"{reason}_in"][arm.arm_id] += 1
                 excluded_ids.append(rid)
                 continue
-            src = oa or ob
+            assert oa is not None and ob is not None  # both values came from these observations
+            src = oa
             rows.append(
                 {
                     "id": rid,
@@ -844,7 +845,7 @@ class PairedComparisonEngine:
 
         seed_kwargs = {"analysis_seed": policy.analysis_seed, "metric": metric, "arm_a": base.arm_id, "arm_b": chal.arm_id}
         strata = [r["category"] for r in rows] if policy.stratified_bootstrap else None
-        ci_options = {"confidence_level": policy.confidence_level, "resamples": policy.resamples, "clusters": clusters}
+        ci_options: dict[str, Any] = {"confidence_level": policy.confidence_level, "resamples": policy.resamples, "clusters": clusters}
         ci = paired_bootstrap_ci(diffs, strata=strata, **ci_options, **seed_kwargs)
         result["confidence_interval"] = {
             **ci.to_dict(),
@@ -1068,8 +1069,8 @@ class PairedComparisonEngine:
         }
         fr = [s for s in failure_sections if s.get("p_value") is not None]
         if fr:
-            adj = adjust_p_values([s["p_value"] for s in fr], "holm")
-            for s, a in zip(fr, adj.adjusted, strict=True):
+            adj_failure = adjust_p_values([s["p_value"] for s in fr], "holm")
+            for s, a in zip(fr, adj_failure.adjusted, strict=True):
                 s["adjusted_p_value"] = a
         families["failure_rate"] = {
             "id": "failure_rate",
