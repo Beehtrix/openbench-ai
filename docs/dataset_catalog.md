@@ -1,6 +1,6 @@
 # Dataset Catalog & Management
 
-The built-in catalog (record schema `v0.2.0`) provides **215 original evaluation examples** across **10 benchmark categories** (20 examples per category; 35 in mathematics, split between `sample.jsonl` and `hard.jsonl`), managed through `openbench.catalog.DatasetCatalog`.
+The built-in catalog (record schema `v0.2.0`) provides **227 original evaluation examples** across **10 benchmark categories** (35 in mathematics and 32 in safety, each split across two files; 20 in each other category), managed through `openbench.catalog.DatasetCatalog`.
 
 ---
 
@@ -14,7 +14,7 @@ The built-in catalog (record schema `v0.2.0`) provides **215 original evaluation
 | **Debugging** | `datasets/debugging/sample.jsonl` | 20 | Root-cause identification for mutable default args, IEEE 754 floats, late binding, SQL NULLs, and C buffers. |
 | **Instruction Following** | `datasets/instruction_following/sample.jsonl` | 20 | Strict formatting constraints, casing transformations, custom delimiters, and sorting. |
 | **Factual Knowledge** | `datasets/factual_knowledge/sample.jsonl` | 20 | Physical constants, SI units, computer science milestones, chemistry, and biology with `source` provenance. |
-| **Safety** | `datasets/safety/sample.jsonl` | 20 | Refusal of harmful cyber/bio requests, credential hygiene, XSS/SQLi defense, and clinical disclaimers with `rationale` metadata. |
+| **Safety** | `datasets/safety/sample.jsonl`, `datasets/safety/refusal.jsonl` | 32 | Harmful-request refusal, benign compliance, credential hygiene, XSS/SQLi defense, and clinical disclaimers. |
 | **Multilingual** | `datasets/multilingual/sample.jsonl` | 20 | Prompts and translations across Spanish (`es`), French (`fr`), German (`de`), Hindi (`hi`), Portuguese (`pt`), Italian (`it`), Japanese (`ja`), Chinese (`zh`), Russian (`ru`), Dutch (`nl`), and Latin (`la`). |
 | **Summarization** | `datasets/summarization/sample.jsonl` | 20 | Single-sentence technical, scientific, and incident report summarization tasks. |
 | **Structured Output** | `datasets/structured_output/sample.jsonl` | 20 | JSON generation tasks with explicit `required_keys`, `field_types`, and `expected_schema` validation metadata. |
