@@ -173,6 +173,42 @@ def test_system_prompt_file_matches_inline_prompt(
     assert runs[0].generation_configuration["system_prompt"] == "Answer briefly."
 
 
+def test_system_prompt_file_keeps_inner_newlines(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    payloads = _stub_urlopen(monkeypatch)
+    ds = _one_item_dataset(tmp_path)
+    text = "Answer briefly.\nKeep the list to three items.\n\nNo preamble.\n"
+    prompt_path = _prompt_file(tmp_path, text)
+    experiments_dir = tmp_path / "experiments"
+
+    exit_code = main(
+        [
+            "run",
+            "--dataset", str(ds),
+            "--provider", "openai_compatible",
+            "--model", "m1",
+            "--system-prompt-file", str(prompt_path),
+            "--experiments-dir", str(experiments_dir),
+            "--no-cache",
+        ]
+    )
+
+    assert exit_code == 0
+    expected = "Answer briefly.\nKeep the list to three items.\n\nNo preamble."
+    system_message = payloads[0]["messages"][0]
+    assert system_message == {"role": "system", "content": expected}
+    assert system_message["content"].split("\n") == [
+        "Answer briefly.",
+        "Keep the list to three items.",
+        "",
+        "No preamble.",
+    ]
+    runs = ExperimentManager(experiments_root=str(experiments_dir)).list_runs()
+    assert len(runs) == 1
+    assert runs[0].generation_configuration["system_prompt"] == expected
+
+
 def test_system_prompt_file_and_inline_together_is_refused(
     tmp_path: Path, monkeypatch: pytest.MonkeyPatch, capsys: pytest.CaptureFixture[str]
 ) -> None:
