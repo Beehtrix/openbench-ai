@@ -561,12 +561,9 @@ def build_parser() -> argparse.ArgumentParser:
         help="Verify cryptographic SHA-256 artifact checksums and provenance of a run.",
         formatter_class=argparse.RawDescriptionHelpFormatter,
         epilog=_examples(
-            "openbench runs verify run_<id>",
-            "openbench runs verify run_<id> --quality-checks --audit-output audit.md",
-            "openbench runs verify grp_<id> --format json",
-
-            "openbench runs verify run_<id> --experiments-dir experiments",
-            "openbench runs verify run_<id> --quality-checks --audit-output audit.json",        ),
+            "openbench runs verify run_a1b2c3d4e5f6 --experiments-dir experiments",
+            "openbench runs verify run_a1b2c3d4e5f6 --quality-checks --audit-output audit.json",
+        ),
     )
     runs_verify_p.add_argument("run_id", type=str)
     runs_verify_p.add_argument("--experiments-dir", type=str, default=None)

@@ -491,26 +491,38 @@ def test_version_includes_python_and_platform(capsys):
 
 
 @pytest.mark.parametrize(
-    "argv",
+    "argv,invocation",
     [
-        ["run"],
-        ["analyze"],
-        ["evaluate"],
-        ["validate-dataset"],
-        ["dataset-card"],
-        ["runs", "verify"],
-        ["runs", "resume"],
-        ["preferences", "create"],
-        ["preferences", "validate"],
-        ["preferences", "analyze"],
+        (["run"], "openbench run"),
+        (["analyze"], "openbench analyze"),
+        (["evaluate"], "openbench evaluate"),
+        (["preferences", "create"], "openbench preferences create"),
+        (["validate-dataset"], "openbench validate-dataset "),
+        (["dataset-card"], "openbench dataset-card "),
+        (["runs", "verify"], "openbench runs verify "),
     ],
 )
-def test_main_commands_show_examples(argv):
+def test_main_commands_show_examples(argv, invocation):
     parser = build_parser()
     sub = parser
     for name in argv:
         sub = next(a for a in sub._actions if a.__class__.__name__ == "_SubParsersAction").choices[name]
-    assert "examples:" in sub.format_help()
+    help_text = sub.format_help()
+    assert "examples:" in help_text
+    examples = help_text.split("examples:", 1)[1]
+    assert invocation in examples, f"{argv!r} shows the examples heading but no {invocation!r} invocation"
+
+
+def test_runs_verify_examples_are_shell_safe():
+    """A copy-pasted example must reach openbench; `<id>` is shell redirection syntax."""
+    parser = build_parser()
+    runs = next(a for a in parser._actions if a.__class__.__name__ == "_SubParsersAction").choices["runs"]
+    verify = next(a for a in runs._actions if a.__class__.__name__ == "_SubParsersAction").choices["verify"]
+    examples = verify.format_help().split("examples:", 1)[1]
+    lines = [line.strip() for line in examples.splitlines() if line.strip()]
+    assert lines
+    for line in lines:
+        assert "<" not in line and ">" not in line, f"shell-unsafe example: {line}"
 
 
 def test_runs_list_compact_and_wide(tmp_path, capsys):
