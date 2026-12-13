@@ -589,12 +589,23 @@ def build_parser() -> argparse.ArgumentParser:
     runs_subparsers = runs_parser.add_subparsers(dest="runs_action")
 
     runs_list_p = runs_subparsers.add_parser("list", help="List stored experiment runs.")
-    runs_list_p.add_argument("--experiments-dir", type=str, default=None)
-    runs_list_p.add_argument("--status", type=str, default=None)
-    runs_list_p.add_argument("--provider", type=str, default=None)
-    runs_list_p.add_argument("--model", type=str, default=None)
-    runs_list_p.add_argument("--dataset", type=str, default=None)
-    runs_list_p.add_argument("--format", choices=["text", "json", "csv", "markdown"], default="text")
+    runs_list_p.add_argument(
+        "--experiments-dir", type=str, default=None, help="Directory holding the experiment runs (default: experiments)."
+    )
+    runs_list_p.add_argument(
+        "--status", type=str, default=None, help="List only the runs with this status (for example completed or failed)."
+    )
+    runs_list_p.add_argument(
+        "--provider", type=str, default=None, help="List only the runs made with this provider."
+    )
+    runs_list_p.add_argument("--model", type=str, default=None, help="List only the runs that used this model.")
+    runs_list_p.add_argument("--dataset", type=str, default=None, help="List only the runs that used this dataset.")
+    runs_list_p.add_argument(
+        "--format",
+        choices=["text", "json", "csv", "markdown"],
+        default="text",
+        help="Output format (default: text).",
+    )
     runs_list_p.add_argument(
         "--group", type=str, default=None, help="v0.4.0: list only the runs of this repeat group."
     )
@@ -605,9 +616,13 @@ def build_parser() -> argparse.ArgumentParser:
     )
 
     runs_show_p = runs_subparsers.add_parser("show", help="Inspect a specific experiment run.")
-    runs_show_p.add_argument("run_id", type=str)
-    runs_show_p.add_argument("--experiments-dir", type=str, default=None)
-    runs_show_p.add_argument("--format", choices=["text", "json"], default="text")
+    runs_show_p.add_argument("run_id", type=str, help="Run ID to inspect (run_... or grp_...).")
+    runs_show_p.add_argument(
+        "--experiments-dir", type=str, default=None, help="Directory holding the experiment runs (default: experiments)."
+    )
+    runs_show_p.add_argument(
+        "--format", choices=["text", "json"], default="text", help="Output format (default: text)."
+    )
 
     runs_verify_p = runs_subparsers.add_parser(
         "verify",
@@ -619,9 +634,13 @@ def build_parser() -> argparse.ArgumentParser:
             "openbench runs verify grp_<id> --format json",
         ),
     )
-    runs_verify_p.add_argument("run_id", type=str)
-    runs_verify_p.add_argument("--experiments-dir", type=str, default=None)
-    runs_verify_p.add_argument("--format", choices=["text", "json"], default="text")
+    runs_verify_p.add_argument("run_id", type=str, help="Run ID to verify (run_... or grp_...).")
+    runs_verify_p.add_argument(
+        "--experiments-dir", type=str, default=None, help="Directory holding the experiment runs (default: experiments)."
+    )
+    runs_verify_p.add_argument(
+        "--format", choices=["text", "json"], default="text", help="Output format (default: text)."
+    )
     runs_verify_p.add_argument(
         "--quality-checks", action="store_true", help="v0.4.0: also run the experiment quality audit (EQ checks)."
     )
@@ -642,9 +661,13 @@ def build_parser() -> argparse.ArgumentParser:
             "openbench runs resume run_<id> --api-key-env MY_PROVIDER_KEY",
         ),
     )
-    runs_resume_p.add_argument("run_id", type=str)
-    runs_resume_p.add_argument("--experiments-dir", type=str, default=None)
-    runs_resume_p.add_argument("--cache-dir", type=str, default=None)
+    runs_resume_p.add_argument("run_id", type=str, help="Run ID of the interrupted run to resume (run_...).")
+    runs_resume_p.add_argument(
+        "--experiments-dir", type=str, default=None, help="Directory holding the experiment runs (default: experiments)."
+    )
+    runs_resume_p.add_argument(
+        "--cache-dir", type=str, default=None, help="Directory for the response cache (default: .openbench_cache)."
+    )
     runs_resume_p.add_argument(
         "--api-key-env",
         dest="key_env_name",
@@ -660,9 +683,21 @@ def build_parser() -> argparse.ArgumentParser:
         help="Compare two or more experiment runs by their RUN_IDs.",
     )
     runs_compare_p.add_argument("run_ids", nargs="+", help="Two or more experiment run IDs.")
-    runs_compare_p.add_argument("--experiments-dir", type=str, default=None)
-    runs_compare_p.add_argument("--output", type=str, default=None)
-    runs_compare_p.add_argument("--format", choices=["text", "json", "markdown", "csv"], default="text")
+    runs_compare_p.add_argument(
+        "--experiments-dir", type=str, default=None, help="Directory holding the experiment runs (default: experiments)."
+    )
+    runs_compare_p.add_argument(
+        "--output",
+        type=str,
+        default=None,
+        help="Write the comparison to this file (.json, .csv or .md); default: print it.",
+    )
+    runs_compare_p.add_argument(
+        "--format",
+        choices=["text", "json", "markdown", "csv"],
+        default="text",
+        help="Output format when printing the comparison (default: text).",
+    )
 
     # v0.5.0: rank, plan, judge
     rank_parser = subparsers.add_parser(
