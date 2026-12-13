@@ -173,12 +173,12 @@ List stored experiment runs.
 
 | Argument | Required | Default | Choices | Help |
 | :--- | :---: | :--- | :--- | :--- |
-| `--experiments-dir` |  |  |  |  |
-| `--status` |  |  |  |  |
-| `--provider` |  |  |  |  |
-| `--model` |  |  |  |  |
-| `--dataset` |  |  |  |  |
-| `--format` |  | `text` | `text`, `json`, `csv`, `markdown` |  |
+| `--experiments-dir` |  |  |  | Directory holding the experiment runs (default: experiments). |
+| `--status` |  |  |  | List only the runs with this status (for example completed or failed). |
+| `--provider` |  |  |  | List only the runs made with this provider. |
+| `--model` |  |  |  | List only the runs that used this model. |
+| `--dataset` |  |  |  | List only the runs that used this dataset. |
+| `--format` |  | `text` | `text`, `json`, `csv`, `markdown` | Output format (default: text). |
 | `--group` |  |  |  | *(v0.4.0)* list only the runs of this repeat group. |
 | `--wide` |  |  |  | v0.5.0: print the full one-line-per-run format (all scores, origin, dataset). |
 
@@ -188,9 +188,9 @@ Inspect a specific experiment run.
 
 | Argument | Required | Default | Choices | Help |
 | :--- | :---: | :--- | :--- | :--- |
-| `run_id` | yes |  |  |  |
-| `--experiments-dir` |  |  |  |  |
-| `--format` |  | `text` | `text`, `json` |  |
+| `run_id` | yes |  |  | Run ID to inspect (run_... or grp_...). |
+| `--experiments-dir` |  |  |  | Directory holding the experiment runs (default: experiments). |
+| `--format` |  | `text` | `text`, `json` | Output format (default: text). |
 
 ## `openbench runs verify`
 
@@ -198,9 +198,9 @@ Verify cryptographic SHA-256 artifact checksums and provenance of a run.
 
 | Argument | Required | Default | Choices | Help |
 | :--- | :---: | :--- | :--- | :--- |
-| `run_id` | yes |  |  |  |
-| `--experiments-dir` |  |  |  |  |
-| `--format` |  | `text` | `text`, `json` |  |
+| `run_id` | yes |  |  | Run ID to verify (run_... or grp_...). |
+| `--experiments-dir` |  |  |  | Directory holding the experiment runs (default: experiments). |
+| `--format` |  | `text` | `text`, `json` | Output format (default: text). |
 | `--quality-checks` |  |  |  | *(v0.4.0)* also run the experiment quality audit (EQ checks). |
 | `--audit-output` |  |  |  | *(v0.4.0)* with --quality-checks, write the audit report here (.md, .csv, or .json). |
 
@@ -210,9 +210,9 @@ Resume an interrupted or partial provider-executed experiment run.
 
 | Argument | Required | Default | Choices | Help |
 | :--- | :---: | :--- | :--- | :--- |
-| `run_id` | yes |  |  |  |
-| `--experiments-dir` |  |  |  |  |
-| `--cache-dir` |  |  |  |  |
+| `run_id` | yes |  |  | Run ID of the interrupted run to resume (run_...). |
+| `--experiments-dir` |  |  |  | Directory holding the experiment runs (default: experiments). |
+| `--cache-dir` |  |  |  | Directory for the response cache (default: .openbench_cache). |
 | `--api-key-env` |  |  |  | v0.6.0: environment variable holding the API key for an openai_compatible run. The name is not stored with a run, so it is required when the run used a remote endpoint; local endpoints default to OPENAI_API_KEY. |
 
 ## `openbench runs compare`
@@ -222,9 +222,9 @@ Compare two or more experiment runs by their RUN_IDs.
 | Argument | Required | Default | Choices | Help |
 | :--- | :---: | :--- | :--- | :--- |
 | `run_ids` | yes |  |  | Two or more experiment run IDs. |
-| `--experiments-dir` |  |  |  |  |
-| `--output` |  |  |  |  |
-| `--format` |  | `text` | `text`, `json`, `markdown`, `csv` |  |
+| `--experiments-dir` |  |  |  | Directory holding the experiment runs (default: experiments). |
+| `--output` |  |  |  | Write the comparison to this file (.json, .csv or .md); default: print it. |
+| `--format` |  | `text` | `text`, `json`, `markdown`, `csv` | Output format when printing the comparison (default: text). |
 
 ## `openbench rank`
 
