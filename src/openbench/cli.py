@@ -785,8 +785,10 @@ def build_parser() -> argparse.ArgumentParser:
                                 help="Built-in criteria preset: " + ", ".join(sorted(CRITERIA_PRESETS)) + ".")
     judge_parser.add_argument("--show-reference", action="store_true", help="Show the reference answer to the judge.")
     judge_parser.add_argument("--experiments-dir", type=str, default=None)
-    judge_parser.add_argument("--cache-dir", type=str, default=None)
-    judge_parser.add_argument("--no-cache", action="store_true")
+    judge_parser.add_argument("--cache-dir", type=str, default=None,
+                              help="Directory of cached judge responses (default: .openbench_cache in the current directory).")
+    judge_parser.add_argument("--no-cache", action="store_true",
+                              help="Do not read or write the judge response cache.")
     judge_parser.add_argument("--concurrency", type=int, default=1)
     judge_parser.add_argument("--max-requests-per-minute", type=float, default=None)
     judge_parser.add_argument("--timeout", type=float, default=60.0)
@@ -859,14 +861,16 @@ def build_parser() -> argparse.ArgumentParser:
             "openbench dataset-card datasets/reasoning/sample.jsonl --format html --output dataset-card.html",
         ),
     )
-    card_parser.add_argument("dataset_path", type=str)
+    card_parser.add_argument("dataset_path", type=str,
+                             help="Dataset file to describe, for example a .jsonl or .csv task file.")
     card_parser.add_argument(
         "--format",
         choices=["markdown", "json", "html"],
         default=None,
         help="Card format. Default: chosen from the --output extension (.html/.htm, .json), otherwise markdown.",
     )
-    card_parser.add_argument("--output", type=str, default=None)
+    card_parser.add_argument("--output", type=str, default=None,
+                             help="Write the card to this file instead of stdout (default: stdout).")
 
     serve_parser = subparsers.add_parser(
         "serve",
@@ -874,10 +878,13 @@ def build_parser() -> argparse.ArgumentParser:
         formatter_class=argparse.RawDescriptionHelpFormatter,
         epilog=_examples("openbench serve --experiments-dir experiments --reports-dir reports", "openbench serve --port 9000"),
     )
-    serve_parser.add_argument("--experiments-dir", type=str, default="experiments")
+    serve_parser.add_argument("--experiments-dir", type=str, default="experiments",
+                              help="Directory of runs to read (default: experiments).")
     serve_parser.add_argument("--reports-dir", type=str, default=None, help="Directory of saved .json/.html analysis reports.")
-    serve_parser.add_argument("--host", type=str, default="127.0.0.1")
-    serve_parser.add_argument("--port", type=int, default=8765)
+    serve_parser.add_argument("--host", type=str, default="127.0.0.1",
+                              help="Address to listen on (default: 127.0.0.1, loopback only).")
+    serve_parser.add_argument("--port", type=int, default=8765,
+                              help="Port to listen on (default: 8765; 0 picks a free port).")
     serve_parser.add_argument("--allow-remote", action="store_true", help="Allow listening on a non-loopback address (exposes your results).")
     serve_parser.add_argument("--open", action="store_true", help="Open the dashboard in your default browser.")
     # v0.5.0: metrics and plugins listings

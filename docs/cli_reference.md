@@ -283,8 +283,8 @@ v0.5.0: pairwise LLM-as-judge with order swapping and bias checks.
 | `--criteria-preset` |  |  | `conciseness`, `correctness`, `helpfulness`, `safety` | Built-in criteria preset: conciseness, correctness, helpfulness, safety. |
 | `--show-reference` |  |  |  | Show the reference answer to the judge. |
 | `--experiments-dir` |  |  |  |  |
-| `--cache-dir` |  |  |  |  |
-| `--no-cache` |  |  |  |  |
+| `--cache-dir` |  |  |  | Directory of cached judge responses (default: .openbench_cache in the current directory). |
+| `--no-cache` |  |  |  | Do not read or write the judge response cache. |
 | `--concurrency` |  | `1` |  |  |
 | `--max-requests-per-minute` |  |  |  |  |
 | `--timeout` |  | `60.0` |  |  |
@@ -335,9 +335,9 @@ v0.5.0: generate a dataset card (facts computed from the data, author sections l
 
 | Argument | Required | Default | Choices | Help |
 | :--- | :---: | :--- | :--- | :--- |
-| `dataset_path` | yes |  |  |  |
+| `dataset_path` | yes |  |  | Dataset file to describe, for example a .jsonl or .csv task file. |
 | `--format` |  |  | `markdown`, `json`, `html` | Card format. Default: chosen from the --output extension (.html/.htm, .json), otherwise markdown. |
-| `--output` |  |  |  |  |
+| `--output` |  |  |  | Write the card to this file instead of stdout (default: stdout). |
 
 ## `openbench serve`
 
@@ -345,10 +345,10 @@ v0.5.0: read-only local web dashboard for runs, repeat groups and saved reports.
 
 | Argument | Required | Default | Choices | Help |
 | :--- | :---: | :--- | :--- | :--- |
-| `--experiments-dir` |  | `experiments` |  |  |
+| `--experiments-dir` |  | `experiments` |  | Directory of runs to read (default: experiments). |
 | `--reports-dir` |  |  |  | Directory of saved .json/.html analysis reports. |
-| `--host` |  | `127.0.0.1` |  |  |
-| `--port` |  | `8765` |  |  |
+| `--host` |  | `127.0.0.1` |  | Address to listen on (default: 127.0.0.1, loopback only). |
+| `--port` |  | `8765` |  | Port to listen on (default: 8765; 0 picks a free port). |
 | `--allow-remote` |  |  |  | Allow listening on a non-loopback address (exposes your results). |
 | `--open` |  |  |  | Open the dashboard in your default browser. |
 
