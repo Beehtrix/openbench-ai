@@ -720,15 +720,23 @@ def build_parser() -> argparse.ArgumentParser:
         metavar="ARM",
         help="Compare every other arm against this arm (ID or label); Holm correction over the k-1 comparisons.",
     )
-    rank_parser.add_argument("--experiments-dir", type=str, default=None)
-    rank_parser.add_argument("--ids-file", type=str, default=None)
-    rank_parser.add_argument("--alpha", type=float, default=0.05)
-    rank_parser.add_argument("--confidence-level", type=float, default=0.95)
-    rank_parser.add_argument("--resamples", type=int, default=10_000)
-    rank_parser.add_argument("--permutations", type=int, default=9_999)
-    rank_parser.add_argument("--seed", type=int, default=0)
+    rank_parser.add_argument("--experiments-dir", type=str, default=None,
+                             help="Directory of runs to rank (default: experiments).")
+    rank_parser.add_argument("--ids-file", type=str, default=None,
+                             help="Rank only the item IDs listed in this JSON file (default: every item).")
+    rank_parser.add_argument("--alpha", type=float, default=0.05,
+                             help="Significance level of the pairwise tests (default: 0.05).")
+    rank_parser.add_argument("--confidence-level", type=float, default=0.95,
+                             help="Confidence level of the intervals (default: 0.95).")
+    rank_parser.add_argument("--resamples", type=int, default=10_000,
+                             help="Bootstrap resamples for the intervals (default: 10000).")
+    rank_parser.add_argument("--permutations", type=int, default=9_999,
+                             help="Permutation draws for the pairwise tests (default: 9999).")
+    rank_parser.add_argument("--seed", type=int, default=0,
+                             help="Seed for the resampling (default: 0).")
     rank_parser.add_argument("--exploratory", action="store_true", help="Rank inputs that fail hard compatibility checks (descriptive only).")
-    rank_parser.add_argument("--output", type=str, default=None)
+    rank_parser.add_argument("--output", type=str, default=None,
+                             help="Write the ranking to this file instead of stdout.")
     rank_parser.add_argument(
         "--format",
         choices=["json", "markdown", "csv", "html"],
@@ -750,16 +758,21 @@ def build_parser() -> argparse.ArgumentParser:
     )
     plan_parser.add_argument("--difference", type=float, default=None, help="Smallest difference worth detecting (metric units).")
     plan_parser.add_argument("--items", type=int, default=None, help="Reverse mode: report the smallest detectable difference at this n.")
-    plan_parser.add_argument("--baseline-accuracy", type=float, default=None)
+    plan_parser.add_argument("--baseline-accuracy", type=float, default=None,
+                             help="Accuracy of the baseline model as a share, for example 0.7.")
     plan_parser.add_argument("--discordance", type=float, default=None, help="Share of items where the two models disagree. Cannot be combined with --pilot-runs.")
     plan_parser.add_argument("--continuous", action="store_true", help="Plan for a continuous metric (sign-flip test).")
     plan_parser.add_argument("--sd-difference", type=float, default=None, help="SD of per-item differences (continuous).")
     plan_parser.add_argument("--pilot-runs", nargs=2, default=None, metavar=("RUN_A", "RUN_B"), help="Estimate inputs from two stored runs.")
     plan_parser.add_argument("--metric", type=str, default="exact_match", help="Metric for --pilot-runs (default exact_match).")
-    plan_parser.add_argument("--experiments-dir", type=str, default=None)
-    plan_parser.add_argument("--alpha", type=float, default=0.05)
-    plan_parser.add_argument("--power", type=float, default=0.8)
-    plan_parser.add_argument("--output", type=str, default=None)
+    plan_parser.add_argument("--experiments-dir", type=str, default=None,
+                             help="Directory the --pilot-runs are read from (default: experiments).")
+    plan_parser.add_argument("--alpha", type=float, default=0.05,
+                             help="Significance level of the planned test (default: 0.05).")
+    plan_parser.add_argument("--power", type=float, default=0.8,
+                             help="Power the plan must reach (default: 0.8).")
+    plan_parser.add_argument("--output", type=str, default=None,
+                             help="Write the plan to this file instead of stdout.")
     plan_parser.add_argument("--format", choices=["json", "markdown", "csv", "html"], default="markdown")
 
     judge_parser = subparsers.add_parser(

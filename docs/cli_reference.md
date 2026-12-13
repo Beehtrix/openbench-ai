@@ -236,15 +236,15 @@ v0.5.0: rank several stored runs, repeat groups or evaluation files with uncerta
 | `--results` |  |  |  | Evaluation result JSON files. |
 | `--metric` | yes |  |  |  |
 | `--baseline` |  |  |  | Compare every other arm against this arm (ID or label); Holm correction over the k-1 comparisons. |
-| `--experiments-dir` |  |  |  |  |
-| `--ids-file` |  |  |  |  |
-| `--alpha` |  | `0.05` |  |  |
-| `--confidence-level` |  | `0.95` |  |  |
-| `--resamples` |  | `10000` |  |  |
-| `--permutations` |  | `9999` |  |  |
-| `--seed` |  | `0` |  |  |
+| `--experiments-dir` |  |  |  | Directory of runs to rank (default: experiments). |
+| `--ids-file` |  |  |  | Rank only the item IDs listed in this JSON file (default: every item). |
+| `--alpha` |  | `0.05` |  | Significance level of the pairwise tests (default: 0.05). |
+| `--confidence-level` |  | `0.95` |  | Confidence level of the intervals (default: 0.95). |
+| `--resamples` |  | `10000` |  | Bootstrap resamples for the intervals (default: 10000). |
+| `--permutations` |  | `9999` |  | Permutation draws for the pairwise tests (default: 9999). |
+| `--seed` |  | `0` |  | Seed for the resampling (default: 0). |
 | `--exploratory` |  |  |  | Rank inputs that fail hard compatibility checks (descriptive only). |
-| `--output` |  |  |  |  |
+| `--output` |  |  |  | Write the ranking to this file instead of stdout. |
 | `--format` |  |  | `json`, `markdown`, `csv`, `html` | Report format. Default: chosen from the --output extension (.html/.htm, .json, .csv), otherwise markdown. |
 
 ## `openbench plan`
@@ -255,16 +255,16 @@ v0.5.0: how many questions are needed to detect a difference (or what n can dete
 | :--- | :---: | :--- | :--- | :--- |
 | `--difference` |  |  |  | Smallest difference worth detecting (metric units). |
 | `--items` |  |  |  | Reverse mode: report the smallest detectable difference at this n. |
-| `--baseline-accuracy` |  |  |  |  |
+| `--baseline-accuracy` |  |  |  | Accuracy of the baseline model as a share, for example 0.7. |
 | `--discordance` |  |  |  | Share of items where the two models disagree. Cannot be combined with --pilot-runs. |
 | `--continuous` |  |  |  | Plan for a continuous metric (sign-flip test). |
 | `--sd-difference` |  |  |  | SD of per-item differences (continuous). |
 | `--pilot-runs` |  |  |  | Estimate inputs from two stored runs. |
 | `--metric` |  | `exact_match` |  | Metric for --pilot-runs (default exact_match). |
-| `--experiments-dir` |  |  |  |  |
-| `--alpha` |  | `0.05` |  |  |
-| `--power` |  | `0.8` |  |  |
-| `--output` |  |  |  |  |
+| `--experiments-dir` |  |  |  | Directory the --pilot-runs are read from (default: experiments). |
+| `--alpha` |  | `0.05` |  | Significance level of the planned test (default: 0.05). |
+| `--power` |  | `0.8` |  | Power the plan must reach (default: 0.8). |
+| `--output` |  |  |  | Write the plan to this file instead of stdout. |
 | `--format` |  | `markdown` | `json`, `markdown`, `csv`, `html` |  |
 
 ## `openbench judge`
