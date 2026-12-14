@@ -860,18 +860,27 @@ def build_parser() -> argparse.ArgumentParser:
             "openbench import-dataset qa.jsonl --format qa-jsonl --category trivia --question-field q --answer-field a --output trivia.jsonl",
         ),
     )
-    imp_parser.add_argument("input", type=str)
-    imp_parser.add_argument("--format", required=True, choices=["qa-jsonl", "qa-csv", "qa-json", "mcq-jsonl", "mcq-csv", "mcq-json"], dest="import_format")
-    imp_parser.add_argument("--category", required=True, type=str)
-    imp_parser.add_argument("--output", required=True, type=str)
-    imp_parser.add_argument("--id-prefix", type=str, default=None)
+    imp_parser.add_argument("input", type=str, help="Local benchmark file to convert, for example a .jsonl or .csv task file.")
+    imp_parser.add_argument("--format", required=True, choices=["qa-jsonl", "qa-csv", "qa-json", "mcq-jsonl", "mcq-csv", "mcq-json"], dest="import_format",
+                            help="Source format of the input file. qa-* files hold a question and an answer; mcq-* files also hold choices, and the answer names one.")
+    imp_parser.add_argument("--category", required=True, type=str,
+                            help="OpenBench category recorded on every imported record, for example math or trivia.")
+    imp_parser.add_argument("--output", required=True, type=str,
+                            help="Dataset file to write, as JSONL. Its directory is created; an existing file needs --overwrite.")
+    imp_parser.add_argument("--id-prefix", type=str, default=None,
+                            help="Prefix for generated record ids (default: the category).")
     imp_parser.add_argument("--source", type=str, default=None, help="Where the benchmark comes from (recorded in metadata).")
     imp_parser.add_argument("--license", type=str, default=None, dest="license_name", help="The benchmark's licence (recorded in metadata).")
-    imp_parser.add_argument("--difficulty", choices=["easy", "medium", "hard"], default=None)
-    imp_parser.add_argument("--question-field", type=str, default="question")
-    imp_parser.add_argument("--answer-field", type=str, default="answer")
-    imp_parser.add_argument("--id-field", type=str, default="id")
-    imp_parser.add_argument("--overwrite", action="store_true")
+    imp_parser.add_argument("--difficulty", choices=["easy", "medium", "hard"], default=None,
+                            help="Difficulty recorded on every imported record. Not guessed from the input.")
+    imp_parser.add_argument("--question-field", type=str, default="question",
+                            help="Field that holds the question in the input file (default: question).")
+    imp_parser.add_argument("--answer-field", type=str, default="answer",
+                            help="Field that holds the answer in the input file (default: answer).")
+    imp_parser.add_argument("--id-field", type=str, default="id",
+                            help="Field that holds an existing record id (default: id). A record without one gets a generated id.")
+    imp_parser.add_argument("--overwrite", action="store_true",
+                            help="Replace the output file when it already exists.")
 
     cont_parser = subparsers.add_parser(
         "audit-contamination",
@@ -882,11 +891,15 @@ def build_parser() -> argparse.ArgumentParser:
             "openbench audit-contamination my.jsonl --corpus public_benchmark.jsonl --ngram 8 --threshold 0.3 --output contamination.json",
         ),
     )
-    cont_parser.add_argument("dataset_path", type=str)
+    cont_parser.add_argument("dataset_path", type=str,
+                             help="Dataset file to check, for example a .jsonl task file.")
     cont_parser.add_argument("--corpus", required=True, type=str, help="A text, Markdown, JSON, JSONL or CSV file, or a directory of them.")
-    cont_parser.add_argument("--ngram", type=int, default=13)
-    cont_parser.add_argument("--threshold", type=float, default=0.5)
-    cont_parser.add_argument("--min-words", type=int, default=8)
+    cont_parser.add_argument("--ngram", type=int, default=13,
+                             help="Length of the word n-grams compared with the corpus (default: 13; at least 2).")
+    cont_parser.add_argument("--threshold", type=float, default=0.5,
+                             help="Share of a record's n-grams that must appear in the corpus to flag it (default: 0.5).")
+    cont_parser.add_argument("--min-words", type=int, default=8,
+                             help="Fields shorter than this many words are skipped (default: 8; between 2 and --ngram).")
     cont_parser.add_argument(
         "--fields",
         nargs="+",
@@ -894,7 +907,8 @@ def build_parser() -> argparse.ArgumentParser:
         default=["prompt", "expected_answer"],
         help="Dataset fields to check for n-gram overlap (default: prompt expected_answer).",
     )
-    cont_parser.add_argument("--output", type=str, default=None)
+    cont_parser.add_argument("--output", type=str, default=None,
+                             help="Write the report to this file instead of stdout.")
     cont_parser.add_argument(
         "--format", choices=["json", "markdown", "csv"], default=None,
         help="Audit report format. Defaults to Markdown unless --output ends in .json or .csv.",

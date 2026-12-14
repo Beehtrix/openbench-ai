@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import argparse
 import json
 import threading
 from pathlib import Path
@@ -414,3 +415,15 @@ def test_cli_run_first_error_keeps_unicode_line_separator_in_logs_jsonl(
     assert rc == 1
     err = capsys.readouterr().err
     assert "First error: [provider_error] bad\u2028error" in err
+
+
+def test_import_and_contamination_options_all_have_help() -> None:
+    """Every option documents itself, so the CLI reference has no empty Help cell."""
+    from openbench.cli import build_parser
+
+    parser = build_parser()
+    subparsers = next(action for action in parser._actions if isinstance(action, argparse._SubParsersAction))
+    for name in ("import-dataset", "audit-contamination"):
+        sub = subparsers.choices[name]
+        missing = [action.dest for action in sub._actions if not action.help]
+        assert missing == [], f"{name} options without help: {missing}"
