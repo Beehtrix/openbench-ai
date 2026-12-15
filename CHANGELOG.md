@@ -72,6 +72,7 @@ On the `main` branch, not yet on PyPI. Help texts mark these options with `v0.6.
 - Help text for the `rank` and `plan` options, in `--help` and `docs/cli_reference.md` (#353, #361). `rank --ids-file` now says the file can be plain text with one ID per line or a JSON array.
 - Help text for the remaining `judge` options in `--help` and `docs/cli_reference.md` (#372).
 - The troubleshooting example for an unknown provider shows the current message, with aliases.
+- Improve CLI help text for `rank`, `plan`, `runs resume`, and `doctor` (#370).
 
 ### Maintenance
 - CI reports test coverage on the Python 3.12 job and uploads `coverage.xml` as a build artifact (#86, #192).
