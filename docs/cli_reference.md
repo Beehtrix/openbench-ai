@@ -323,7 +323,7 @@ v0.5.0: read-only check of word n-gram overlap between a dataset and a reference
 | `dataset_path` | yes |  |  | Dataset file to check, for example a .jsonl task file. |
 | `--corpus` | yes |  |  | A text, Markdown, JSON, JSONL or CSV file, or a directory of them. |
 | `--ngram` |  | `13` |  | Length of the word n-grams compared with the corpus (default: 13; at least 2). |
-| `--threshold` |  | `0.5` |  | Share of a record's n-grams that must appear in the corpus to flag it (default: 0.5). |
+| `--threshold` |  | `0.5` |  | Share of a field's n-grams that must appear in the corpus to flag a record. Applied to each field separately, and a record is flagged when either field reaches it (default: 0.5). |
 | `--min-words` |  | `8` |  | Fields shorter than this many words are skipped (default: 8; between 2 and --ngram). |
 | `--fields` |  | `['prompt', 'expected_answer']` | `prompt`, `expected_answer` | Dataset fields to check for n-gram overlap (default: prompt expected_answer). |
 | `--output` |  |  |  | Write the report to this file instead of stdout. |

@@ -897,7 +897,7 @@ def build_parser() -> argparse.ArgumentParser:
     cont_parser.add_argument("--ngram", type=int, default=13,
                              help="Length of the word n-grams compared with the corpus (default: 13; at least 2).")
     cont_parser.add_argument("--threshold", type=float, default=0.5,
-                             help="Share of a record's n-grams that must appear in the corpus to flag it (default: 0.5).")
+                             help="Share of a field's n-grams that must appear in the corpus to flag a record. Applied to each field separately, and a record is flagged when either field reaches it (default: 0.5).")
     cont_parser.add_argument("--min-words", type=int, default=8,
                              help="Fields shorter than this many words are skipped (default: 8; between 2 and --ngram).")
     cont_parser.add_argument(
